@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Ala Ud Din Awan · Geospatial researcher and engineer specializing in satellite remote sensing, precision agriculture ML, and geospatial decision systems."/>
+<title>Ala Ud Din Awan · Geospatial Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c14;
+    --bg2: #0e1220;
+    --bg3: #131829;
+    --surface: #1a2035;
+    --border: #1e2a42;
+    --border2: #2a3a5c;
+    --accent: #38bdf8;
+    --accent2: #0ea5e9;
+    --accent3: #7dd3fc;
+    --accent-dim: rgba(56,189,248,0.10);
+    --accent-glow: rgba(56,189,248,0.05);
+    --text: #e8edf5;
+    --text2: #94a3b8;
+    --text3: #4b5e7a;
+    --ndvi1: #f59e0b;
+    --ndvi2: #22c55e;
+    --ndvi3: #15803d;
+    --red: #ef4444;
+    --warm: #f97316;
+    --mono: 'JetBrains Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRID BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(10,12,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text3);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-globe {
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,
+      rgba(56,189,248,0.08) 0%,
+      rgba(14,165,233,0.06) 35%,
+      rgba(10,12,20,0.02) 70%,
+      transparent 100%);
+    border: 1px solid rgba(56,189,248,0.08);
+    opacity: 0.6;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero-globe::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(56,189,248,0.06);
+  }
+
+  .hero-globe::after {
+    content: '';
+    position: absolute;
+    inset: 100px;
+    border-radius: 50%;
+    border: 1px solid rgba(56,189,248,0.04);
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.6; }
+    50% { transform: translateY(-50%) scale(1.02); opacity: 0.8; }
+  }
+
+  .hero-inner { max-width: 720px; position: relative; z-index: 1; }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    font-style: italic;
+    color: var(--accent3);
+  }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text2);
+    max-width: 540px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .hero-desc strong { color: var(--accent3); font-weight: 500; }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent3);
+    border-color: var(--accent3);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(56,189,248,0.2);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent-dim);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    align-self: center;
+  }
+
+  /* ─── RESEARCH FOCUS ─── */
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .focus-card {
+    background: var(--bg2);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .focus-card:hover { background: var(--surface); }
+
+  .focus-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .focus-card h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .focus-card p {
+    font-size: 0.88rem;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* ─── PUBLICATIONS ─── */
+  .pub-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+  .pub-card {
+    background: var(--bg2);
+    padding: 1.8rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+  .pub-card:hover { background: var(--surface); }
+
+  .pub-year {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    padding-top: 0.3rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .pub-content h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  .pub-meta {
+    font-size: 0.8rem;
+    color: var(--text3);
+    font-family: var(--mono);
+  }
+
+  .pub-badge {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    align-self: center;
+  }
+  .pub-badge.conf { background: rgba(56,189,248,0.10); color: var(--accent); border: 1px solid var(--border2); }
+  .pub-badge.thesis { background: rgba(212,160,23,0.12); color: var(--ndvi1); border: 1px solid rgba(212,160,23,0.25); }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    overflow: hidden;
+    transition: background 0.2s;
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .project-card:hover { background: var(--surface); }
+
+  .project-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--bg3);
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-img img { opacity: 1; }
+
+  /* ─── IMAGE CAROUSEL ─── */
+  .project-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .project-carousel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .project-carousel img.active {
+    opacity: 0.85;
+    position: relative;
+  }
+
+  .project-card:hover .project-carousel img.active { opacity: 1; }
+
+  .carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+  }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0;
+  }
+
+  .carousel-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .carousel-dot:hover {
+    background: rgba(255,255,255,0.6);
+  }
+
+  .img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    background: linear-gradient(135deg, var(--bg3) 0%, var(--surface) 100%);
+  }
+
+  .img-placeholder-icon { font-size: 2rem; opacity: 0.4; }
+
+  /* NDVI color band decoration */
+  .ndvi-band {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+      #8b1a1a 0%, #cc4400 15%, #d4a017 30%,
+      #8bc34a 50%, #4caf50 65%, #1a6b3a 80%, #0d3b20 100%);
+  }
+
+  .project-body { padding: 1.5rem 1.8rem; }
+
+  .project-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--text3);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .project-body h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .project-body p {
+    font-size: 0.85rem;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .project-metrics {
+    display: flex;
+    gap: 1.2rem;
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .metric-key {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-group {
+    background: var(--bg2);
+    padding: 1.8rem;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .skill-pill {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text2);
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+  }
+
+  .skill-pill:hover {
+    color: var(--accent3);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .skill-pill.highlight {
+    color: var(--accent3);
+    border-color: var(--accent2);
+    background: var(--accent-dim);
+  }
+
+  /* ─── EDUCATION ─── */
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .edu-card {
+    background: var(--bg2);
+    padding: 1.8rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.2s;
+  }
+  .edu-card:hover { background: var(--surface); }
+
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    padding-top: 0.3rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .edu-content h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    line-height: 1.4;
+  }
+
+  .edu-institution {
+    font-size: 0.85rem;
+    color: var(--text2);
+    margin-bottom: 0.2rem;
+  }
+
+  .edu-detail {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text3);
+    letter-spacing: 0.04em;
+  }
+
+  .edu-badge {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  .edu-badge.gold {
+    background: rgba(245,158,11,0.12);
+    color: var(--ndvi1);
+    border: 1px solid rgba(245,158,11,0.25);
+  }
+
+  /* ─── CONTACT / FOOTER ─── */
+  .contact-section {
+    border-top: 1px solid var(--border);
+    padding: 5rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-left h2 {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .contact-left h2 em {
+    color: var(--accent3);
+  }
+
+  .contact-left p {
+    font-size: 0.92rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg2);
+    padding: 1rem 1.4rem;
+    text-decoration: none;
+    color: var(--text2);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    background: var(--surface);
+    color: var(--accent3);
+  }
+
+  .contact-link-left {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .contact-link-icon {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+  }
+
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-link-url {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text3);
+  }
+
+  .contact-link:hover .contact-link-url { color: var(--accent); }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── DIVIDER ─── */
+  .full-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-globe { width: 300px; height: 300px; right: -60px; opacity: 0.3; }
+    section { padding: 4rem 1.5rem; }
+    .focus-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .contact-section { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+    .pub-card { grid-template-columns: 1fr; }
+    .pub-year { padding-top: 0; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-year { padding-top: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.8rem; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ala Ud Din Awan</div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-globe"></div>
+  <div class="hero-inner">
+    <h1>Ala Ud Din<br><span>Awan</span></h1>
+    <div class="hero-role">GIS · Remote Sensing · Precision Agriculture · Machine Learning</div>
+    <p class="hero-desc">
+      Geospatial researcher and engineer building <strong>satellite-driven intelligence systems</strong> for large-scale agricultural monitoring. 5+ years bridging remote sensing science and production-grade software, from crop classification pipelines to field-ready decision support tools.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">↓ Get in touch</a>
+      <a href="https://github.com/alauddin-awan" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+      <a href="https://linkedin.com/in/ala-ud-din-awan" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- RESEARCH FOCUS -->
+<section id="research">
+  <div class="section-header reveal">
+    <span class="section-tag">01 / Focus</span>
+    <h2 class="section-title">Research Interests</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="focus-grid reveal">
+    <div class="focus-card">
+      <div class="focus-icon">🛰️</div>
+      <h3>Satellite & UAS Data Fusion</h3>
+      <p>Integrating multi-resolution satellite imagery (Sentinel-1/2, Landsat) with UAV-acquired multispectral data for enhanced crop monitoring and high-throughput phenotyping.</p>
+    </div>
+    <div class="focus-card">
+      <div class="focus-icon">🌾</div>
+      <h3>Precision Agriculture ML</h3>
+      <p>ML-driven pipelines for crop type classification, harvest timing prediction, and biomass estimation across millions of hectares using time-series spectral indices.</p>
+    </div>
+    <div class="focus-card">
+      <div class="focus-icon">🗺️</div>
+      <h3>Geospatial Decision Systems</h3>
+      <p>Building production-grade spatial decision support tools using PostGIS, GeoServer, and MapLibre GL JS, translating remote sensing outputs into actionable field intelligence.</p>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-header reveal">
+    <span class="section-tag">02 / Research</span>
+    <h2 class="section-title">Publications</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="pub-list reveal">
+
+    <div class="pub-card">
+      <div class="pub-year">2025</div>
+      <div class="pub-content">
+        <h4>Assessing forest degradation in Swat using multi-temporal Sentinel-2 imagery</h4>
+        <div class="pub-meta">Abbas T., Majid A., Ul Haq M. A., & Awan A. U. D. · ICAST 2025, Institute of Space Technology, Islamabad</div>
+      </div>
+      <span class="pub-badge conf">Conference</span>
+    </div>
+
+    <div class="pub-card">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>Sugarcane Mapping and Harvest Monitoring using ML and Google Earth Engine</h4>
+        <div class="pub-meta">Awan A. U. D., Mustafa M. H., Tahir A., et al. · E3S Web of Conferences, Vol. 590, EDP Sciences</div>
+      </div>
+      <span class="pub-badge conf">Conference</span>
+    </div>
+
+    <div class="pub-card">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>SVM vs. Random Forest for Remote Sensing-Based Crop Classification in Tehsil Sargodha</h4>
+        <div class="pub-meta">Awan A., Mustafa M. H., & Mursaleen M. · ICGWARM 2024, University of Agriculture Faisalabad</div>
+      </div>
+      <span class="pub-badge conf">Conference</span>
+    </div>
+
+    <div class="pub-card">
+      <div class="pub-year">2024</div>
+      <div class="pub-content">
+        <h4>Sugarcane Crop Classification and Harvest Monitoring using GEE and Machine Learning Algorithms</h4>
+        <div class="pub-meta">Awan A. U. D. · Master's Thesis, National University of Science and Technology (NUST), Islamabad</div>
+      </div>
+      <span class="pub-badge thesis">MS Thesis</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-tag">03 / Academic</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="edu-list reveal">
+
+    <div class="edu-card">
+      <div class="edu-year">2024</div>
+      <div class="edu-content">
+        <h4>MS in Remote Sensing & GIS</h4>
+        <div class="edu-institution">National University of Science & Technology (NUST), Islamabad, Pakistan</div>
+        <div class="edu-detail">CGPA: 3.75 / 4.0</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year">2019</div>
+      <div class="edu-content">
+        <h4>M.Sc. in Geographical Information Systems</h4>
+        <div class="edu-institution">University of the Punjab, Pakistan</div>
+        <div class="edu-detail">CGPA: 3.82 / 4.0</div>
+      </div>
+      <span class="edu-badge gold">Gold Medalist</span>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year">2017</div>
+      <div class="edu-content">
+        <h4>B.Sc. in Computer Science</h4>
+        <div class="edu-institution">Islamia University Bahawalpur, Pakistan</div>
+        <div class="edu-detail">71%</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-tag">04 / Work</span>
+    <h2 class="section-title">Selected Projects</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="projects-grid reveal">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+      <div class="project-img">
+        <div class="project-carousel" data-carousel>
+          <img src="./screenshots/agromatic1.png" alt="Agromatic satellite index explorer" class="active">
+          <img src="./screenshots/agromatic2.png" alt="Agromatic scene selection">
+          <img src="./screenshots/agromatic3.png" alt="Agromatic index visualization">
+          <img src="./screenshots/agromatic4.png" alt="Agromatic color ramp rendering">
+          <div class="carousel-dots">
+            <button class="carousel-dot active" data-slide="0"></button>
+            <button class="carousel-dot" data-slide="1"></button>
+            <button class="carousel-dot" data-slide="2"></button>
+            <button class="carousel-dot" data-slide="3"></button>
+          </div>
+        </div>
+        <div class="ndvi-band"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag">STAC API</span>
+          <span class="tag">Sentinel-2</span>
+          <span class="tag">titiler</span>
+          <span class="tag">MapLibre</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">Open Data</span>
+        </div>
+        <h3>Agromatic — Satellite Index Explorer</h3>
+        <p>Researchers, agronomists, and GIS practitioners can instantly visualize how any field or landscape is performing spectrally — without needing GEE access, a backend, or technical setup. Draw an area, pick an index, see the map. Makes Sentinel-2 open data genuinely accessible to people who need insights, not infrastructure.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">No Backend</div>
+            <div class="metric-key">Static deploy</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">STAC + titiler</div>
+            <div class="metric-key">Data pipeline</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">Next.js 14</div>
+            <div class="metric-key">Framework</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+      <div class="project-img">
+        <div class="project-carousel" data-carousel>
+          <img src="./screenshots/crop-monitoring0.png" alt="Crop monitoring overview" class="active">
+          <img src="./screenshots/crop-monitoring1.png" alt="Crop monitoring dashboard">
+          <img src="./screenshots/crop-monitoring2.png" alt="Crop monitoring analytics">
+          <div class="carousel-dots">
+            <button class="carousel-dot active" data-slide="0"></button>
+            <button class="carousel-dot" data-slide="1"></button>
+            <button class="carousel-dot" data-slide="2"></button>
+          </div>
+        </div>
+        <div class="ndvi-band"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag">Sentinel-1/2</span>
+          <span class="tag">GEE</span>
+          <span class="tag">ML Pipeline</span>
+          <span class="tag">PostGIS</span>
+        </div>
+        <h3>Automated Crop Monitoring Platform — BaKhabar Kissan</h3>
+        <p>Smallholder and large-scale farmers across Pakistan receive timely, satellite-derived alerts on crop health, stress events, and optimal harvest windows — enabling data-driven decisions that were previously only accessible to industrial-scale operations. The platform processes 4.4 million hectares monthly, putting field-level intelligence into the hands of 20M+ farmers who would otherwise rely on guesswork.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">4.4M ha</div>
+            <div class="metric-key">Coverage / month</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">20M+</div>
+            <div class="metric-key">Farmers served</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">95%</div>
+            <div class="metric-key">Storage reduction</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card">
+      <div class="project-img">
+        <div class="project-carousel" data-carousel>
+          <img src="./screenshots/tobacco-mapping.png" alt="Tobacco crop mapping" class="active">
+          <img src="./screenshots/tobacco-mapping2.png" alt="Tobacco mapping results">
+          <div class="carousel-dots">
+            <button class="carousel-dot active" data-slide="0"></button>
+            <button class="carousel-dot" data-slide="1"></button>
+          </div>
+        </div>
+        <div class="ndvi-band"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag">Crop Mapping</span>
+          <span class="tag">ML Classification</span>
+          <span class="tag">Multi-temporal</span>
+        </div>
+        <h3>Tobacco Crop Mapping — Pakistan, Brazil, Malawi</h3>
+        <p>Agricultural planners and supply chain teams gain province-level visibility into tobacco cultivation extent across three countries — enabling accurate yield forecasting, procurement planning, and policy compliance reporting without costly ground surveys. The cross-country model demonstrates that spectral signatures can be transferred across geographies, reducing the cost of scaling to new regions.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">3 Countries</div>
+            <div class="metric-key">Coverage</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">Provincial</div>
+            <div class="metric-key">Resolution</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project-card">
+      <div class="project-img">
+        <div class="project-carousel" data-carousel>
+          <img src="./screenshots/land-violation.png" alt="Land violation detection" class="active">
+          <img src="./screenshots/land-violation2.png" alt="Land violation alerts">
+          <div class="carousel-dots">
+            <button class="carousel-dot active" data-slide="0"></button>
+            <button class="carousel-dot" data-slide="1"></button>
+          </div>
+        </div>
+        <div class="ndvi-band"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag">Change Detection</span>
+          <span class="tag">NestJS</span>
+          <span class="tag">PostGIS</span>
+          <span class="tag">ML</span>
+        </div>
+        <h3>Land Use Violation Detection — Punjab Government</h3>
+        <p>Local government authorities across all 41 Punjab districts receive automated notifications the moment unauthorized construction is detected — turning a reactive, complaint-driven enforcement process into a proactive monitoring system covering 205,345 km² continuously.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">41 Districts</div>
+            <div class="metric-key">Punjab coverage</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">205K km²</div>
+            <div class="metric-key">Area monitored</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="project-card">
+      <div class="project-img">
+        <img src="./screenshots/forest-monitoring.jpg.png" alt="Forest monitoring system">
+        <div class="ndvi-band"></div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag">Sentinel-2</span>
+          <span class="tag">Change Detection</span>
+          <span class="tag">Web GIS</span>
+          <span class="tag">MapLibre</span>
+        </div>
+        <h3>Pakistan National Forest Monitoring System</h3>
+        <p>Forest officers and provincial authorities can detect encroachment events as they happen — rather than months later during manual surveys. The platform converts satellite imagery into automated change alerts across all provincial boundaries, giving regulators the speed and spatial coverage needed to act before illegal clearing becomes irreversible.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">National</div>
+            <div class="metric-key">Scale</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">Multi-temporal</div>
+            <div class="metric-key">Analysis</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-tag">05 / Technical</span>
+    <h2 class="section-title">Skills & Tools</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Remote Sensing & EO</div>
+      <div class="skill-pills">
+        <span class="skill-pill highlight">Sentinel-1 SAR</span>
+        <span class="skill-pill highlight">Sentinel-2 MSI</span>
+        <span class="skill-pill highlight">Google Earth Engine</span>
+        <span class="skill-pill">Landsat 8/9</span>
+        <span class="skill-pill">GDAL / Rasterio</span>
+        <span class="skill-pill">Spectral Indices</span>
+        <span class="skill-pill">Time-Series Analysis</span>
+        <span class="skill-pill">Change Detection</span>
+        <span class="skill-pill">UAV / UAS Data</span>
+        <span class="skill-pill">ArcGIS Pro</span>
+        <span class="skill-pill">QGIS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Machine Learning</div>
+      <div class="skill-pills">
+        <span class="skill-pill highlight">Crop Classification</span>
+        <span class="skill-pill highlight">Random Forest</span>
+        <span class="skill-pill highlight">SVM</span>
+        <span class="skill-pill">CNN / Deep Learning</span>
+        <span class="skill-pill">Time-Series ML</span>
+        <span class="skill-pill">Scikit-learn</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">Feature Engineering</span>
+        <span class="skill-pill">Harvest Prediction</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Geospatial Engineering</div>
+      <div class="skill-pills">
+        <span class="skill-pill highlight">PostGIS</span>
+        <span class="skill-pill highlight">MapLibre GL JS</span>
+        <span class="skill-pill">GeoServer</span>
+        <span class="skill-pill">Vector Tiles (MVT)</span>
+        <span class="skill-pill">STAC API</span>
+        <span class="skill-pill">GeoTIFF / COG</span>
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">Leaflet</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Full-Stack Development</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Next.js 14</span>
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">NestJS</span>
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">Vue / Nuxt</span>
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">MS SQL</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Infrastructure & Cloud</div>
+      <div class="skill-pills">
+        <span class="skill-pill">AWS</span>
+        <span class="skill-pill">Ubuntu Server</span>
+        <span class="skill-pill">Azure VM</span>
+        <span class="skill-pill">Docker</span>
+        <span class="skill-pill">Git / GitHub</span>
+        <span class="skill-pill">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Academic & Research</div>
+      <div class="skill-pills">
+        <span class="skill-pill">MS Remote Sensing (NUST)</span>
+        <span class="skill-pill">Gold Medalist M.Sc.</span>
+        <span class="skill-pill">3 Publications</span>
+        <span class="skill-pill">Thesis Research</span>
+        <span class="skill-pill">Crop Phenology</span>
+        <span class="skill-pill">SAR Processing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-left reveal">
+    <h2>Let's <em>connect</em></h2>
+    <p>Open to research collaborations, consulting opportunities, and academic discussions in precision agriculture remote sensing and geospatial AI.</p>
+    <a href="mailto:awanalauddin@gmail.com" class="btn btn-primary" style="width:fit-content;">Send email ↗</a>
+  </div>
+  <div class="contact-links reveal">
+    <a href="mailto:awanalauddin@gmail.com" class="contact-link">
+      <div class="contact-link-left">
+        <span class="contact-link-icon">✉</span>
+        <span class="contact-link-label">Email</span>
+      </div>
+      <span class="contact-link-url">awanalauddin@gmail.com</span>
+    </a>
+    <a href="https://github.com/alauddin-awan" target="_blank" rel="noopener noreferrer" class="contact-link">
+      <div class="contact-link-left">
+        <span class="contact-link-icon">GH</span>
+        <span class="contact-link-label">GitHub</span>
+      </div>
+      <span class="contact-link-url">github.com/alauddin-awan</span>
+    </a>
+    <a href="https://linkedin.com/in/ala-ud-din-awan" target="_blank" rel="noopener noreferrer" class="contact-link">
+      <div class="contact-link-left">
+        <span class="contact-link-icon">in</span>
+        <span class="contact-link-label">LinkedIn</span>
+      </div>
+      <span class="contact-link-url">linkedin.com/in/ala-ud-din-awan</span>
+    </a>
+    <a href="https://www.researchgate.net/profile/Alauddin-Awan" target="_blank" rel="noopener noreferrer" class="contact-link">
+      <div class="contact-link-left">
+        <span class="contact-link-icon">RG</span>
+        <span class="contact-link-label">ResearchGate</span>
+      </div>
+      <span class="contact-link-url">researchgate.net/profile/Alauddin-Awan</span>
+    </a>
+  </div>
+</div>
+
+<footer>
+  Ala Ud Din Awan · GIS & Remote Sensing Researcher · Islamabad, Pakistan · Built for academic outreach
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  let revealCount = 0;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        const delay = revealCount * 80;
+        revealCount++;
+        setTimeout(() => e.target.classList.add('visible'), delay);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger child reveals in grids
+  document.querySelectorAll('.focus-grid .focus-card, .projects-grid .project-card, .edu-list .edu-card, .skills-grid .skill-group').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.05}s`;
+  });
+
+  // Image carousels
+  document.querySelectorAll('[data-carousel]').forEach(carousel => {
+    const imgs = carousel.querySelectorAll('img');
+    const dots = carousel.querySelectorAll('.carousel-dot');
+    if (imgs.length <= 1) return;
+
+    function showSlide(index) {
+      imgs.forEach(img => img.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+      imgs[index].classList.add('active');
+      dots[index].classList.add('active');
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        showSlide(parseInt(dot.dataset.slide));
+      });
+    });
+
+    // Auto-rotate every 4 seconds
+    let current = 0;
+    setInterval(() => {
+      current = (current + 1) % imgs.length;
+      showSlide(current);
+    }, 4000);
+  });
+</script>
+</body>
+</html>
